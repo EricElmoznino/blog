@@ -1,0 +1,10 @@
+---
+# Light stylesheet: the configured skin plus the dark-mode toggle styles.
+search: false
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+@import "theme-toggle";

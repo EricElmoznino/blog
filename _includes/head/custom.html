@@ -19,4 +19,35 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/startup.js"></script>
 
+<!-- dark mode: follows the system setting unless the reader picks one with the masthead toggle -->
+<link rel="stylesheet" id="dark-theme-css" href="{{ '/assets/css/main-dark.css' | relative_url }}" media="(prefers-color-scheme: dark)">
+<script>
+  (function () {
+    var link = document.getElementById('dark-theme-css');
+    var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function apply(theme) {
+      link.media = theme === 'dark' ? 'all'
+                 : theme === 'light' ? 'not all'
+                 : '(prefers-color-scheme: dark)';
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    apply(saved);
+
+    window.toggleTheme = function () {
+      var isDark = link.media === 'all' || (link.media !== 'not all' && systemDark.matches);
+      var next = isDark ? 'light' : 'dark';
+      var system = systemDark.matches ? 'dark' : 'light';
+      try {
+        // Choosing the system's own theme goes back to following the system.
+        if (next === system) { localStorage.removeItem('theme'); apply(null); return; }
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+      apply(next);
+    };
+  })();
+</script>
+
 <!-- end custom head snippets -->

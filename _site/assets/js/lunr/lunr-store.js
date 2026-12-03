@@ -10,4 +10,10 @@ var store = [{
         "tags": [],
         "url": "/blog/2025/08/18/defining-compositionality/",
         "teaser": null
+      },{
+        "title": "Why the Laws of Physics Matter to Kolmogorov Complexity",
+        "excerpt":"How much information is in a string of a million bits? The obvious answer is a million bits, but that can’t be right in general. If the string is a million zeros, the phrase “a million zeros” pins it down exactly, and most of us would say it contains almost...","categories": [],
+        "tags": [],
+        "url": "/blog/2026/11/27/laws-of-physics-and-kolmogorov-complexity/",
+        "teaser": null
       }]

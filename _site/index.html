@@ -1,3 +1,5 @@
+
+
 <!doctype html>
 <!--
   Minimal Mistakes Jekyll Theme 4.27.1 by Michael Rose
@@ -6,7 +8,7 @@
   https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
 -->
 
-<html lang="en-US" class="no-js">
+<html lang="en-US" class="no-js" dir="ltr">
   <head>
     <meta charset="utf-8">
 
@@ -105,11 +107,42 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/startup.js"></script>
 
+<!-- dark mode: follows the system setting unless the reader picks one with the masthead toggle -->
+<link rel="stylesheet" id="dark-theme-css" href="/blog/assets/css/main-dark.css" media="(prefers-color-scheme: dark)">
+<script>
+  (function () {
+    var link = document.getElementById('dark-theme-css');
+    var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function apply(theme) {
+      link.media = theme === 'dark' ? 'all'
+                 : theme === 'light' ? 'not all'
+                 : '(prefers-color-scheme: dark)';
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    apply(saved);
+
+    window.toggleTheme = function () {
+      var isDark = link.media === 'all' || (link.media !== 'not all' && systemDark.matches);
+      var next = isDark ? 'light' : 'dark';
+      var system = systemDark.matches ? 'dark' : 'light';
+      try {
+        // Choosing the system's own theme goes back to following the system.
+        if (next === system) { localStorage.removeItem('theme'); apply(null); return; }
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+      apply(next);
+    };
+  })();
+</script>
+
 <!-- end custom head snippets -->
 
   </head>
 
-  <body class="layout--home" dir="ltr">
+  <body class="layout--home">
     <nav class="skip-links">
   <ul>
     <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
@@ -144,6 +177,10 @@
         </button>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+        <i class="fas fa-sun" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </div>
@@ -151,6 +188,8 @@
 
     <div class="initial-content">
       
+
+
 
 
 
@@ -273,6 +312,8 @@
     
     
 
+
+
 <h3 class="archive__subtitle">Recent posts</h3>
 
 
@@ -283,6 +324,50 @@
 
 
 
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc" itemprop="headline">
+      
+        <a href="/blog/2026/11/27/laws-of-physics-and-kolmogorov-complexity/" rel="permalink">Why the Laws of Physics Matter to Kolmogorov Complexity
+</a>
+      
+    </h2>
+    
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-11-27T00:00:00-05:00">November 27, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-clock" aria-hidden="true"></i>
+        
+          30 minute read
+        
+      </span>
+    
+  </p>
+
+
+    <p class="archive__item-excerpt" itemprop="description">How much information is in a string of a million bits? The obvious answer is a million bits, but that can’t be right in general. If the string is a million z...</p>
+  </article>
+</div>
 
 
 

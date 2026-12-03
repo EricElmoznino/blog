@@ -1,0 +1,48 @@
+/* Dark-mode toggle button in the masthead.
+   Compiled into both main.css and main-dark.css so it picks up each skin's colours. */
+
+$theme-is-dark: false !default;
+
+.masthead__menu {
+  display: flex;
+  align-items: center;
+}
+
+.masthead__menu #site-nav {
+  flex: 1;
+  min-width: 0;
+}
+
+.theme-toggle {
+  flex: none;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: 0;
+  outline: none;
+  color: $primary-color;
+  background-color: transparent;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    color: mix(#000, $primary-color, 25%);
+  }
+
+  // The theme outlines every focused button; keep the ring for keyboard focus only.
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+}
+
+// Show a moon in light mode (click to go dark) and a sun in dark mode.
+@if $theme-is-dark {
+  .theme-toggle .fa-moon { display: none; }
+  .theme-toggle .fa-sun { display: inline-block; }
+} @else {
+  .theme-toggle .fa-sun { display: none; }
+}

@@ -1,0 +1,13 @@
+---
+# Dark stylesheet: loaded on top of main.css when dark mode is active
+# (system preference, or the reader's choice via the masthead toggle).
+search: false
+---
+
+@charset "utf-8";
+
+$theme-is-dark: true;
+
+@import "minimal-mistakes/skins/dark";
+@import "minimal-mistakes";
+@import "theme-toggle";
